@@ -22,24 +22,25 @@ class ContactController extends Controller
 
     public function store(Request $request)
     {
+        \Log::info('Contact form submission received', $request->all());
 
-        // dd($request);
-
-        $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email',
             'phone' => 'required|string|max:20',
             'message' => 'required|string',
         ]);
 
-        Contact::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'phone' => $request->phone,
-            'message' => $request->message,
-        ]);
+        try {
+            $contact = Contact::create($validated);
 
-        return back()->with('success', __('ui.contact_sent'));
+            \Log::info('Contact created successfully', ['id' => $contact->id]);
+
+            return redirect()->route('contact')->with('success', __('ui.contact_sent'));
+        } catch (\Exception $e) {
+            \Log::error('Failed to create contact', ['error' => $e->getMessage()]);
+            return redirect()->route('contact')->with('error', 'Failed to submit contact form. Please try again.');
+        }
     }
 
 

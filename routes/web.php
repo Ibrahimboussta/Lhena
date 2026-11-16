@@ -119,7 +119,7 @@ Route::get('/publier-annonce', [PublishController::class, 'index'])->name('publi
 Route::get('/a-propos', [HomeController::class, 'about'])->name('a-propos');
 
 // Route::post('/proprtie/post', [ProprieteController::class, 'store' ])->name('proprites.store');
-Route::post('/contact/post', [ContactController::class, 'store'])->name('contact.store');
+Route::post('/contact/submit', [ContactController::class, 'store'])->name('contact.store');
 Route::get('/search', [ProprieteController::class, 'search'])->name('properties.search');
 
 

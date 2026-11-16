@@ -209,6 +209,16 @@
         font-size: 0.75rem;
     }
 
+    .contact-error {
+        margin-bottom: 1rem;
+        border: 1px solid #e4cccc;
+        border-radius: 0.55rem;
+        background: #f8f2f0;
+        padding: 0.7rem 0.85rem;
+        color: #623c22;
+        font-size: 0.75rem;
+    }
+
     .contact-side {
         display: grid;
         gap: 1rem;
@@ -475,50 +485,11 @@
                     <p class="contact-success" role="status">{{ session('success') }}</p>
                 @endif
 
-                <form method="POST" action="{{ route('contact.store') }}" class="contact-form" x-data="{
-                    loading: false,
-                    formData: { name: '', email: '', phone: '', message: '' },
-                    trackFormSubmit() {
-                        if (typeof gtag === 'function') {
-                            gtag('event', 'form_submit', {
-                                event_category: 'Contact',
-                                event_label: 'Contact Form Submission',
-                                form_id: 'contact_form',
-                                form_name: 'Contact Form',
-                                form_location: window.location.pathname,
-                                form_fields: Object.keys(this.formData)
-                                    .filter(key => this.formData[key] !== '')
-                                    .join(','),
-                                value: 1
-                            });
+                @if (session('error'))
+                    <p class="contact-error" role="status">{{ session('error') }}</p>
+                @endif
 
-                            Object.keys(this.formData).forEach(field => {
-                                if (this.formData[field]) {
-                                    gtag('event', 'form_field_complete', {
-                                        event_category: 'Form Interaction',
-                                        event_label: `Contact Form - ${field} completed`,
-                                        form_id: 'contact_form',
-                                        field_name: field,
-                                        field_type: field === 'email' ? 'email' : 'text',
-                                        value: 1
-                                    });
-                                }
-                            });
-                        }
-
-                        this.loading = true;
-                        return true;
-                    }
-                }" @submit.prevent="
-                    const form = $event.target;
-                    const formData = new FormData(form);
-                    formData.forEach((value, key) => {
-                        if (Object.prototype.hasOwnProperty.call($data.formData, key)) {
-                            $data.formData[key] = value;
-                        }
-                    });
-                    if (trackFormSubmit()) form.submit();
-                }">
+                <form method="POST" action="{{ route('contact.store') }}" class="contact-form">
                     @csrf
 
                     <div class="contact-field">
@@ -559,8 +530,8 @@
                     </div>
 
                     <div class="contact-form-footer">
-                        <button type="submit" class="contact-submit" :disabled="loading">
-                            <span x-text="loading ? @js(__('ui.sending')) : @js(__('ui.send_request'))"></span>
+                        <button type="submit" class="contact-submit">
+                            <span>{{ __('ui.send_request') }}</span>
                             <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
                             </svg>
@@ -601,6 +572,21 @@
                                 {{ __('ui.start_conversation') }}
                                 <span aria-hidden="true">↗</span>
                             </a>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="contact-side-card">
+                    <div class="contact-side-card__heading">
+                        <span class="contact-side-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 0 0 2.22 0L21 8M5 19h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <h2>{{ __('ui.email_heading') }}</h2>
+                            <p>{{ __('ui.email_contact_text') }}</p>
+                            <a class="contact-phone" href="mailto:contact@sorvarent.ma">contact@sorvarent.ma</a>
                         </div>
                     </div>
                 </section>

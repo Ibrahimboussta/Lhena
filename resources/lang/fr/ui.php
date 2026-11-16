@@ -232,6 +232,8 @@ return [
     'whatsapp_heading' => 'Échangez sur WhatsApp',
     'whatsapp_contact_text' => 'Écrivez-nous pour nous parler de votre recherche et obtenir un premier accompagnement.',
     'start_conversation' => 'Démarrer la conversation',
+    'email_heading' => 'Envoyez-nous un e-mail',
+    'email_contact_text' => 'Écrivez-nous pour toute question ou demande d\'information.',
     'need_information' => 'Besoin d’un renseignement ?',
     'faq_buy_criteria' => 'Quels sont les critères pour acheter un bien immobilier ?',
     'faq_buy_answer' => 'Les critères varient selon le type de bien, la localisation et le budget. Vérifiez la conformité légale, prenez en compte la situation géographique et assurez-vous que le financement est en place.',
