@@ -1,5 +1,5 @@
 # POLITIQUE DE CONFIDENTIALITÉ
-**Dernière mise à jour : [DATE À COMPLÉTER]**
+**Dernière mise à jour : 13/11/2026**
 
 SORVARENT accorde une importance particulière à la confidentialité et à la protection des données personnelles de ses utilisateurs.
 
@@ -10,11 +10,10 @@ Elle s'applique aux personnes qui consultent la plateforme, créent un compte, d
 ## 1. Responsable du traitement
 Le responsable du traitement des données personnelles est :
 
-- Nom légal : [NOM DE LA SOCIÉTÉ OU DE L'EXPLOITANT]
-- Adresse : [ADRESSE]
-- E-mail : [EMAIL DE CONTACT]
-- Téléphone : [TÉLÉPHONE]
-- Site web : [URL DU SITE]
+- Nom légal : sorvarent.ma
+- Adresse e-mail : contact@sorvarent.ma
+- Téléphone : +212634262436
+- Site web : https://sorvarent.ma/
 Pour toute question relative à la confidentialité ou aux données personnelles, l'utilisateur peut contacter SORVARENT aux coordonnées indiquées ci-dessus.
 
 ## 2. Données personnelles susceptibles d'être collectées
@@ -163,9 +162,9 @@ Ces droits peuvent notamment comprendre :
 - Le droit de demander, dans les conditions prévues par la loi, la suppression ou l'opposition à certains traitements.
 Pour exercer leurs droits, les utilisateurs peuvent contacter SORVARENT :
 
-- E-mail : [EMAIL DÉDIÉ AUX DONNÉES PERSONNELLES]
-- Adresse : [ADRESSE POSTALE]
-- Téléphone : [TÉLÉPHONE]
+- E-mail : contact@sorvarent.ma
+- Téléphone / WhatsApp : +212634262436 / +212646903195
+- Adresse : Casablanca Maroc
 SORVARENT pourra demander des informations raisonnables permettant de vérifier l'identité du demandeur avant de traiter sa demande.
 
 Lorsque cela est applicable, les utilisateurs peuvent également exercer leurs droits auprès de la Commission Nationale de contrôle de la protection des Données à caractère Personnel (CNDP).
@@ -217,9 +216,9 @@ Lorsque la réglementation l'exige, les utilisateurs seront informés des modifi
 ## 15. Contact
 Pour toute question concernant la présente Politique de confidentialité ou le traitement des données personnelles, vous pouvez contacter SORVARENT :
 
-- E-mail : [EMAIL]
-- Téléphone / WhatsApp : [NUMÉRO]
-- Adresse : [ADRESSE]
+- E-mail : contact@sorvarent.ma
+- Téléphone / WhatsApp : +212634262436 / +212646903195
+- Adresse : Casablanca Maroc
 
 ## 16. Autorité de contrôle
 La protection des données personnelles au Maroc est notamment encadrée par la loi n° 09-08.

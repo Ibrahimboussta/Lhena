@@ -581,7 +581,7 @@
                         <div>
                             <h2>{{ __('ui.talk_to_us') }}</h2>
                             <p>{{ __('ui.call_for_help') }}</p>
-                            <a class="contact-phone" href="tel:+212634262436">+212 634-262-436</a>
+                            <a class="contact-phone" href="tel:+212646903195">+212 646-903-195</a>
                         </div>
                     </div>
                 </section>
@@ -597,7 +597,7 @@
                         <div>
                             <h2>{{ __('ui.whatsapp_heading') }}</h2>
                             <p>{{ __('ui.whatsapp_contact_text') }}</p>
-                            <a class="contact-whatsapp__link" href="https://wa.me/212634262436" target="_blank" rel="noopener noreferrer">
+                            <a class="contact-whatsapp__link" href="https://wa.me/212646903195" target="_blank" rel="noopener noreferrer">
                                 {{ __('ui.start_conversation') }}
                                 <span aria-hidden="true">↗</span>
                             </a>

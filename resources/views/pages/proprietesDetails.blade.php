@@ -1144,7 +1144,7 @@
                             @js(__('ui.whatsapp_departure')) + this.formatDate(this.checkOut) +
                             @js(__('ui.whatsapp_travelers')) + this.travelerLabel() +
                             '. ' + window.location.href;
-                        return 'https://wa.me/212634262436?text=' + encodeURIComponent(message);
+                        return 'https://wa.me/212646903195?text=' + encodeURIComponent(message);
                     }
                 }">
                     <div class="property-booking-card__intro">
@@ -1407,7 +1407,7 @@
                                 : asset('images/appart1.jpg');
                             $similarUrl = route('proprites.details', $property->slug);
                             $similarWhatsappMessage = __('ui.whatsapp_message_prefix') . $property->title . ' ». ' . $similarUrl;
-                            $similarWhatsappUrl = 'https://wa.me/212634262436?text=' . urlencode($similarWhatsappMessage);
+                            $similarWhatsappUrl = 'https://wa.me/212646903195?text=' . urlencode($similarWhatsappMessage);
                         @endphp
                         <article class="group flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-[#e7ece8] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#173c2e]/10">
                             <div class="property-image-loader relative h-60 overflow-hidden sm:h-64">

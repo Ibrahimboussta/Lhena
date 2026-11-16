@@ -72,7 +72,7 @@
                         ? route('proprites')
                         : route('proprites.details', $property->slug);
                     $whatsappMessage = __('ui.whatsapp_message_prefix') . $property->title . ' ». ' . $propertyUrl;
-                    $whatsappUrl = 'https://wa.me/212634262436?text=' . urlencode($whatsappMessage);
+                    $whatsappUrl = 'https://wa.me/212646903195?text=' . urlencode($whatsappMessage);
                 @endphp
                 <article class="group flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-[#e7ece8] bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#173c2e]/10">
                     <div class="property-image-loader relative h-60 overflow-hidden sm:h-64">

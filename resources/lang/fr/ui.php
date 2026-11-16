@@ -56,7 +56,7 @@ return [
     'photos' => 'photos',
     'bedrooms' => 'chambres',
     'bathrooms' => 'salles de bain',
-    'whatsapp_details' => 'Consulter sur WhatsApp',
+    'whatsapp_details' => 'Prix ​​sur demande',
     'find_next_home' => 'Trouvez votre prochain coup de cœur',
     'explore_properties_text' => 'Explorez notre sélection de biens immobiliers et trouvez celui qui vous correspond.',
     'no_properties' => 'Aucune propriété ne correspond à votre recherche.',

@@ -1,5 +1,5 @@
 # CONDITIONS GÉNÉRALES D'UTILISATION (CGU)
-**Dernière mise à jour : [DATE À COMPLÉTER]**
+**Dernière mise à jour : 13/11/2026**
 
 Bienvenue sur SORVARENT.
 
@@ -24,12 +24,10 @@ Sauf accord contractuel contraire, SORVARENT ne prétend pas être propriétaire
 
 **Informations sur l'exploitant :**
 
-- Nom légal : [NOM DE LA SOCIÉTÉ OU DE L'EXPLOITANT]
-- Adresse : [ADRESSE]
-- Identifiant légal (RC / ICE, selon le cas) : [INFORMATIONS À COMPLÉTER]
-- Adresse e-mail : [EMAIL]
-- Téléphone : [TÉLÉPHONE]
-- Site web : [URL DU SITE]
+- Nom légal : sorvarent.ma
+- Adresse e-mail : contact@sorvarent.ma
+- Téléphone : +212634262436
+- Site web : https://sorvarent.ma/
 
 ## 2. Définitions
 Dans les présentes conditions :
@@ -268,9 +266,9 @@ Pour toute question ou réclamation relative à :
 - Une difficulté avec un propriétaire.
 Le client peut contacter l'équipe SORVARENT :
 
-- E-mail : [EMAIL DE CONTACT]
-- Téléphone / WhatsApp : [NUMÉRO]
-- Adresse : [ADRESSE]
+- E-mail : contact@sorvarent.ma
+- Téléphone / WhatsApp : +212634262436 / +212646903195
+- Adresse : Casablanca Maroc
 SORVARENT examinera la demande et communiquera les suites appropriées.
 
 ## 12. Propriété intellectuelle

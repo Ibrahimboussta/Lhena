@@ -764,7 +764,7 @@
                             : asset('images/appart1.jpg');
                         $propertyUrl = route('proprites.details', $property->slug);
                         $whatsappMessage = __('ui.whatsapp_message_prefix') . $property->title . ' ». ' . $propertyUrl;
-                        $whatsappUrl = 'https://wa.me/212634262436?text=' . urlencode($whatsappMessage);
+                        $whatsappUrl = 'https://wa.me/212646903195?text=' . urlencode($whatsappMessage);
                     @endphp
                     <article class="properties-card">
                         <div class="properties-card__image property-image-loader">
