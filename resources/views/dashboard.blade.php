@@ -300,12 +300,18 @@
                                     <small>/ {{ $property->price_type }}</small>
                                 @endif
                             </p>
-                            <form action="{{ route('properties.destroy', $property->id) }}" method="POST"
-                                onsubmit="return confirm(@js(__('ui.delete_property_confirm')))">
-                                @csrf
-                                @method('DELETE')
-                                <button class="agency-property-card__delete" type="submit">{{ __('ui.delete') }}</button>
-                            </form>
+                            <div class="flex items-center gap-2">
+                                <a href="{{ route('properties.edit', $property->id) }}"
+                                    class="min-h-[30px] px-3 py-2 border border-[#e4e9e5] rounded-lg bg-white text-[#526057] text-xs font-semibold hover:bg-[#f5f8f5] transition">
+                                    {{ __('ui.edit') }}
+                                </a>
+                                <form action="{{ route('properties.destroy', $property->id) }}" method="POST"
+                                    onsubmit="return confirm(@js(__('ui.delete_property_confirm')))">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button class="agency-property-card__delete" type="submit">{{ __('ui.delete') }}</button>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </article>

@@ -65,6 +65,8 @@ Route::get('/politique-de-confidentialite', function () {
 Route::middleware(['authRegister'])->group(function () {
     Route::get('/agency/overview', [ProprieteController::class, 'agencyOverview'])->name('agency.overview');
     Route::get('/dashboard', [ProprieteController::class, 'dashboard'])->name('dashboard');
+    Route::get('/dashboard/{id}/edit', [ProprieteController::class, 'edit'])->name('properties.edit');
+    Route::put('/dashboard/{id}', [ProprieteController::class, 'update'])->name('properties.update');
     Route::delete('/dashboard/delete/{id}', [ProprieteController::class, 'destroy'])->name('properties.destroy');
 });
 

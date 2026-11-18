@@ -264,6 +264,10 @@
                                     @endif
                                 </p>
                                 <div class="admin-property-card__actions">
+                                    <a href="{{ route('properties.edit', $property->id) }}"
+                                        class="admin-property-card__action">
+                                        {{ __('ui.edit') }}
+                                    </a>
                                     <form action="{{ route('properties.toggle.publish', $property->id) }}" method="POST">
                                         @csrf
                                         @method('PATCH')

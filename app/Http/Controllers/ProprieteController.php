@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Propritie;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class ProprieteController extends Controller
 {
@@ -263,5 +266,97 @@ class ProprieteController extends Controller
         $property->save();
 
         return redirect()->back()->with('success', __('ui.property_status_updated'));
+    }
+
+    public function edit($id)
+    {
+        $property = Propritie::findOrFail($id);
+
+        // Check ownership or if the user is an admin
+        $user = Auth::user();
+        if ($property->user_id !== $user->id && $user->role !== 'admin') {
+            abort(403, 'Unauthorized action.');
+        }
+
+        return view('edit-propriete', compact('property'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        // Find the property by ID
+        $property = Propritie::findOrFail($id);
+
+        // Check ownership or if the user is an admin
+        $user = Auth::user();
+        if ($property->user_id !== $user->id && $user->role !== 'admin') {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $currentPhotos = json_decode($property->photos, true) ?? [];
+
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'property_type' => 'required|in:appartement,maison,duplex,studio',
+            'city' => 'required|string|max:100',
+            'neighborhood' => 'required|string|max:100',
+            'address' => 'required|string|max:255',
+            'surface' => 'nullable|numeric|min:0',
+            'bedrooms' => 'required|integer|min:0',
+            'bathrooms' => 'required|integer|min:0',
+            'price' => 'required|numeric|min:0',
+            'price_type' => 'nullable|string|in:nuit,mois,an',
+            'contact_phone' => 'required|string|max:20',
+            'description' => 'nullable|string',
+            'amenities' => 'nullable|array',
+            'amenities.*' => 'string|max:100',
+            'available_from' => 'nullable|date',
+            'available_until' => 'nullable|date|after_or_equal:available_from',
+            'keep_photos' => 'nullable|array|max:10',
+            'keep_photos.*' => ['required', 'string', 'distinct', Rule::in($currentPhotos)],
+            'photos' => 'nullable|array|max:10',
+            'photos.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:20480',
+        ]);
+
+        $photosToKeep = $validated['keep_photos'] ?? [];
+        $newPhotos = $request->file('photos', []);
+        $totalPhotoCount = count($photosToKeep) + count($newPhotos);
+
+        if ($totalPhotoCount < 1 || $totalPhotoCount > 10) {
+            throw ValidationException::withMessages([
+                'photos' => 'Conservez ou ajoutez entre 1 et 10 photos au total.',
+            ]);
+        }
+
+        $removedPhotos = array_values(array_diff($currentPhotos, $photosToKeep));
+        $storedPhotos = [];
+        foreach ($newPhotos as $photo) {
+            $storedPhotos[] = $photo->store('properties', 'public');
+        }
+
+        $property->fill([
+            'title' => $validated['title'],
+            'property_type' => $validated['property_type'],
+            'city' => $validated['city'],
+            'neighborhood' => $validated['neighborhood'],
+            'address' => $validated['address'],
+            'surface' => $validated['surface'] ?? null,
+            'bedrooms' => $validated['bedrooms'],
+            'bathrooms' => $validated['bathrooms'],
+            'price' => $validated['price'],
+            'price_type' => $validated['price_type'] ?? null,
+            'contact_phone' => $validated['contact_phone'],
+            'description' => $validated['description'] ?? null,
+            'amenities' => ! empty($validated['amenities']) ? json_encode($validated['amenities']) : null,
+            'available_from' => $validated['available_from'] ?? null,
+            'available_until' => $validated['available_until'] ?? null,
+            'photos' => json_encode(array_merge($photosToKeep, $storedPhotos)),
+        ]);
+        $property->save();
+
+        if ($removedPhotos !== []) {
+            Storage::disk('public')->delete($removedPhotos);
+        }
+
+        return redirect()->route('dashboard')->with('success', __('ui.property_updated'));
     }
 }

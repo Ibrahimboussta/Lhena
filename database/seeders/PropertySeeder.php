@@ -195,6 +195,9 @@ class PropertySeeder extends Seeder
                 ],
             );
 
+            $property->slug = \Illuminate\Support\Str::slug($property->city . '-' . $property->title)
+                . '-' . $property->hashed_id;
+
             $property->photos = json_encode([$demoPhotos[$index]]);
             $property->amenities = json_encode($amenities);
             $property->published = true;
