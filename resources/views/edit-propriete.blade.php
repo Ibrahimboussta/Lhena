@@ -53,6 +53,8 @@
     .property-edit-section-title { font-family: Georgia, serif; color: #26382e; }
     .property-edit-photo[draggable="true"] { cursor: grab; }
     .property-edit-photo.is-dragging { opacity: .45; }
+    .property-edit-submit { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; white-space: nowrap; border-radius: .5rem; background: #9c6128; padding: .625rem 1.5rem; color: #fff; font-size: .875rem; font-weight: 600; }
+    .property-edit-submit:hover { background: #835020; }
 </style>
 
 <main class="property-edit-page min-h-screen pt-24 pb-16">
@@ -269,7 +271,7 @@
                     @if ($property->published)
                         <a href="{{ route('proprites.details', $property->slug) }}" target="_blank" rel="noopener" class="rounded-lg border border-[#e1eae4] px-5 py-2.5 text-center text-sm text-gray-700 hover:bg-gray-50">Aperçu public</a>
                     @endif
-                    <button type="submit" class="rounded-lg bg-[#9c6128] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#835020]">Mettre à jour la propriété <span class="ml-2">→</span></button>
+                    <button type="submit" class="property-edit-submit">Mettre à jour la propriété <span class="ml-2">→</span></button>
                 </div>
             </div>
         </form>
