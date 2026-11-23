@@ -18,7 +18,7 @@
     }
 
     .properties-page__eyebrow {
-        color: #90764b;
+        color: #745e36;
         font-size: 0.7rem;
         font-weight: 700;
         letter-spacing: 0.18em;
@@ -338,7 +338,7 @@
     }
 
     .properties-card__type {
-        color: #90764b;
+        color: #745e36;
         font-size: 0.75rem;
         font-weight: 600;
     }
@@ -524,14 +524,14 @@
                 <!-- Toggle Buttons -->
                 <div class="properties-filter__header">
                     <span class="properties-filter__eyebrow">{{ __('ui.property_search') }}</span>
-                    <div class="properties-filter__tabs">
-                    <button type="button" @click="active = (active === 1 ? null : 1)" :class="{ 'is-active': active === 1 }" class="properties-filter__tab">
+                    <div class="properties-filter__tabs" role="tablist">
+                    <button type="button" @click="active = (active === 1 ? null : 1)" :class="{ 'is-active': active === 1 }" :aria-expanded="(active === 1).toString()" aria-label="{{ __('ui.filters') }}" class="properties-filter__tab">
                         {{ __('ui.filters') }}
                     </button>
-                    <button type="button" @click="active = (active === 2 ? null : 2)" :class="{ 'is-active': active === 2 }" class="properties-filter__tab">
+                    <button type="button" @click="active = (active === 2 ? null : 2)" :class="{ 'is-active': active === 2 }" :aria-expanded="(active === 2).toString()" aria-label="{{ __('ui.price') }}" class="properties-filter__tab">
                         {{ __('ui.price') }}
                     </button>
-                    <button type="button" @click="active = (active === 3 ? null : 3)" :class="{ 'is-active': active === 3 }" class="properties-filter__tab">
+                    <button type="button" @click="active = (active === 3 ? null : 3)" :class="{ 'is-active': active === 3 }" :aria-expanded="(active === 3).toString()" aria-label="{{ __('ui.dates') }}" class="properties-filter__tab">
                         {{ __('ui.dates') }}
                     </button>
                     </div>
@@ -719,7 +719,7 @@
                             <input type="hidden" name="quartier" :value="selected">
                         </div>
                         <button type="submit" class="properties-filter__submit">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
                             </svg>
                             {{ __('ui.search') }}
@@ -728,10 +728,10 @@
 
                     <!-- Part 2: Price Range -->
                     <div x-show="active === 2" x-transition class="properties-filter__range">
-                        <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="{{ __('ui.minimum_price') }}" min="0" class="properties-filter__control">
-                        <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="{{ __('ui.maximum_price') }}" min="0" class="properties-filter__control">
+                        <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="{{ __('ui.minimum_price') }}" aria-label="{{ __('ui.minimum_price') }}" min="0" class="properties-filter__control">
+                        <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="{{ __('ui.maximum_price') }}" aria-label="{{ __('ui.maximum_price') }}" min="0" class="properties-filter__control">
                         <button type="submit" class="properties-filter__submit">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
                             </svg>
                             {{ __('ui.search') }}
@@ -740,10 +740,10 @@
 
                     <!-- Part 3: Date Range -->
                     <div x-show="active === 3" x-transition class="properties-filter__range">
-                        <input type="date" name="from_date" value="{{ request('from_date') }}" class="properties-filter__control">
-                        <input type="date" name="to_date" value="{{ request('to_date') }}" class="properties-filter__control">
+                        <input type="date" name="from_date" value="{{ request('from_date') }}" aria-label="{{ __('ui.dates') }} - Début" class="properties-filter__control">
+                        <input type="date" name="to_date" value="{{ request('to_date') }}" aria-label="{{ __('ui.dates') }} - Fin" class="properties-filter__control">
                         <button type="submit" class="properties-filter__submit">
-                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
                             </svg>
                             {{ __('ui.search') }}
@@ -779,6 +779,7 @@
                             </span>
                             <button type="button" x-data="{ favorite: false }" @click="favorite = !favorite"
                                 :aria-pressed="favorite.toString()"
+                                aria-label="{{ __('ui.add_favorite') }}"
                                 :aria-label="favorite ? @js(__('ui.remove_favorite')) : @js(__('ui.add_favorite'))"
                                 class="properties-card__favorite">
                                 <svg viewBox="0 0 24 24" :fill="favorite ? 'currentColor' : 'none'"

@@ -47,7 +47,7 @@
                 <input id="password" name="password" required autocomplete="current-password" :type="showPassword ? 'text' : 'password'"
                     placeholder="••••••••••••"
                     class="block w-full rounded-xl border border-[#e7e5e2] bg-[#faf9f8] py-3 pl-10 pr-11 text-sm text-[#292b29] placeholder:text-[#aaa6a2] focus:border-[#a16e37] focus:outline-none focus:ring-2 focus:ring-[#a16e37]/20">
-                <button type="button" @click="showPassword = !showPassword" :aria-label="showPassword ? @js(__('ui.hide_password')) : @js(__('ui.show_password'))"
+                <button type="button" @click="showPassword = !showPassword" aria-label="{{ __('ui.show_password') }}" :aria-label="showPassword ? @js(__('ui.hide_password')) : @js(__('ui.show_password'))"
                     class="absolute right-3 top-1/2 -translate-y-1/2 rounded p-1 text-[#918d88] transition hover:text-[#373a37] focus:outline-none focus:ring-2 focus:ring-[#a16e37]/30">
                     <svg x-show="!showPassword" aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke-width="1.6" />

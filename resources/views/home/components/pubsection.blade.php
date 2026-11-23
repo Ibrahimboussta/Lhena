@@ -1,7 +1,7 @@
 <section class="bg-white px-5 py-16 sm:px-8 lg:px-10 lg:py-20">
     <div class="mx-auto max-w-7xl">
         <div class="mx-auto max-w-2xl text-center">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#90764b]">{{ __('ui.simple_journey') }}</p>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#745e36]">{{ __('ui.simple_journey') }}</p>
             <h2 class="mt-3 text-3xl font-semibold tracking-tight text-[#242923] sm:text-4xl">{{ __('ui.from_first_look') }}</h2>
             <p class="mt-4 text-sm leading-6 text-[#68736d] sm:text-base">{{ __('ui.journey_support') }}</p>
         </div>
@@ -19,7 +19,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="{{ $step['icon'] }}" />
                             </svg>
                         </span>
-                        <span class="text-sm font-semibold tracking-[0.14em] text-[#b4a17d]">{{ $step['number'] }}</span>
+                        <span class="text-sm font-semibold tracking-[0.14em] text-[#745e36]">{{ $step['number'] }}</span>
                     </div>
                     <h3 class="mt-6 text-lg font-semibold text-[#28332c]">{{ $step['title'] }}</h3>
                     <p class="mt-2 text-sm leading-6 text-[#68736d]">{{ $step['text'] }}</p>

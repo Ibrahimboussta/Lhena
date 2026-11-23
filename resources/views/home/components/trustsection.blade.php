@@ -7,7 +7,7 @@
             ['title' => __('ui.here_to_listen'), 'text' => __('ui.team_available'), 'icon' => 'M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z'],
         ] as $benefit)
             <div class="flex items-center gap-4 rounded-2xl bg-[#f1f5f2] px-4 py-5 sm:px-5">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f5dfb9] text-[#826943]">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#f5dfb9] text-[#5c4623]">
                     <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="{{ $benefit['icon'] }}" />
                     </svg>

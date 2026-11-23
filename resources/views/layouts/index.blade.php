@@ -77,8 +77,11 @@
                         <div class="relative" x-data="{ open: false }">
                             <!-- Profile Button -->
                             <button @click="open = !open" @click.away="open = false"
+                                :aria-expanded="open.toString()"
+                                aria-haspopup="true"
+                                aria-label="{{ __('ui.profile') }}"
                                 class="home-nav__profile p-2 rounded-full border border-gray-300 hover:bg-black hover:border-black hover:text-white transition duration-200">
-                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 7a4 4 0 1 1 8 0 4 4 0 0 1-8 0z" />
                                 </svg>
@@ -130,8 +133,8 @@
                     @endauth
 
                     <!-- Menu Mobile -->
-                    <button id="menu-toggle" class="home-nav__toggle lg:hidden p-2 rounded-md hover:bg-gray-100 focus:outline-none">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <button id="menu-toggle" aria-label="{{ __('ui.open_menu') }}" aria-expanded="false" aria-controls="mobile-menu" class="home-nav__toggle lg:hidden p-2 rounded-md hover:bg-gray-100 focus:outline-none">
+                        <svg aria-hidden="true" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
@@ -170,6 +173,9 @@
         const mobileMenu = document.getElementById('mobile-menu');
 
         menuToggle.addEventListener('click', () => {
+            const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+            menuToggle.setAttribute('aria-label', isExpanded ? @js(__('ui.open_menu')) : @js(__('ui.close_menu')));
             mobileMenu.classList.toggle('hidden');
         });
 

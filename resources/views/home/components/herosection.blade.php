@@ -32,14 +32,14 @@
                 <form action="{{ route('properties.search') }}" method="GET" x-data="{ active: 1 }" class="home-hero__search relative space-y-3 rounded-2xl p-4 shadow-2xl sm:p-5">
                     <div class="flex justify-between items-center gap-3 text-center">
                         <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#d9c18c]">{{ __('ui.property_search') }}</span>
-                        <div class="home-hero__search-tabs flex w-fit justify-center gap-1 rounded-xl p-1">
-                            <button type="button" @click="active = (active === 1 ? null : 1)" :class="active === 1 ? 'is-active' : ''" class="home-hero__search-tab flex-1 rounded-lg px-4 py-2 text-xs font-semibold transition">
+                        <div class="home-hero__search-tabs flex w-fit justify-center gap-1 rounded-xl p-1" role="tablist">
+                            <button type="button" @click="active = (active === 1 ? null : 1)" :class="active === 1 ? 'is-active' : ''" :aria-expanded="(active === 1).toString()" aria-label="{{ __('ui.filters') }}" class="home-hero__search-tab flex-1 rounded-lg px-4 py-2 text-xs font-semibold transition">
                                 {{ __('ui.filters') }}
                             </button>
-                            <button type="button" @click="active = (active === 2 ? null : 2)" :class="active === 2 ? 'is-active' : ''" class="home-hero__search-tab flex-1 rounded-lg px-4 py-2 text-xs font-semibold transition">
+                            <button type="button" @click="active = (active === 2 ? null : 2)" :class="active === 2 ? 'is-active' : ''" :aria-expanded="(active === 2).toString()" aria-label="{{ __('ui.price') }}" class="home-hero__search-tab flex-1 rounded-lg px-4 py-2 text-xs font-semibold transition">
                                 {{ __('ui.price') }}
                             </button>
-                            <button type="button" @click="active = (active === 3 ? null : 3)" :class="active === 3 ? 'is-active' : ''" class="home-hero__search-tab flex-1 rounded-lg px-4 py-2 text-xs font-semibold transition">
+                            <button type="button" @click="active = (active === 3 ? null : 3)" :class="active === 3 ? 'is-active' : ''" :aria-expanded="(active === 3).toString()" aria-label="{{ __('ui.dates') }}" class="home-hero__search-tab flex-1 rounded-lg px-4 py-2 text-xs font-semibold transition">
                                 {{ __('ui.dates') }}
                             </button>
                         </div>
@@ -72,7 +72,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                                 </div>
                                 <div x-show="open" @click.away="open = false" class="home-hero__select-menu absolute bottom-full left-0 z-30 mb-2 w-full rounded-xl border bg-white shadow-2xl">
-                                    <input type="text" x-model="search" placeholder="{{ __('ui.search_type') }}" class="w-full px-3 py-2 border-b border-gray-100 text-sm focus:outline-none">
+                                    <input type="text" x-model="search" placeholder="{{ __('ui.search_type') }}" aria-label="{{ __('ui.search_type') }}" class="w-full px-3 py-2 border-b border-gray-100 text-sm focus:outline-none">
                                     <ul class="max-h-48 overflow-y-auto">
                                         <template x-for="option in filtered" :key="option.value">
                                             <li @click="selected = option.value; open = false" :class="{'bg-emerald-100': selected === option.value}" class="px-3 py-2 cursor-pointer hover:bg-emerald-50 text-sm" x-text="option.label"></li>
@@ -157,7 +157,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                                 </div>
                                 <div x-show="open" @click.away="open = false" class="home-hero__select-menu absolute bottom-full left-0 z-30 mb-2 w-full rounded-xl border bg-white shadow-2xl">
-                                    <input type="text" x-model="search" placeholder="{{ __('ui.search_city') }}" class="w-full px-3 py-2 border-b border-gray-100 text-sm focus:outline-none">
+                                    <input type="text" x-model="search" placeholder="{{ __('ui.search_city') }}" aria-label="{{ __('ui.search_city') }}" class="w-full px-3 py-2 border-b border-gray-100 text-sm focus:outline-none">
                                     <ul class="max-h-48 overflow-y-auto">
                                         <template x-for="option in filtered" :key="option.value">
                                             <li @click="selected = option.value; open = false" :class="{'bg-emerald-100': selected === option.value}" class="px-3 py-2 cursor-pointer hover:bg-emerald-50 text-sm" x-text="option.label"></li>
@@ -217,7 +217,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
                                 </div>
                                 <div x-show="open" @click.away="open = false" class="home-hero__select-menu absolute bottom-full left-0 z-30 mb-2 w-full rounded-xl border bg-white shadow-2xl">
-                                    <input type="text" x-model="search" placeholder="{{ __('ui.search_district') }}" class="w-full px-3 py-2 border-b border-gray-100 text-sm focus:outline-none">
+                                    <input type="text" x-model="search" placeholder="{{ __('ui.search_district') }}" aria-label="{{ __('ui.search_district') }}" class="w-full px-3 py-2 border-b border-gray-100 text-sm focus:outline-none">
                                     <ul class="max-h-48 overflow-y-auto">
                                         <template x-for="option in filtered" :key="option.value">
                                             <li @click="selected = option.value; open = false" :class="{'bg-emerald-100': selected === option.value}" class="px-3 py-2 cursor-pointer hover:bg-emerald-50 text-sm" x-text="option.label"></li>
@@ -228,7 +228,7 @@
                             </div>
                             <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#d9c18c] px-5 py-3 text-sm font-semibold text-[#17211b] shadow-lg shadow-black/20 transition duration-200 hover:bg-[#e6d2a5] active:scale-[0.98]">
                                 <span>{{ __('ui.search') }}</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
                                 </svg>
                             </button>
@@ -236,11 +236,11 @@
 
                         <!-- Part 2: Price Range -->
                         <div x-show="active === 2" x-transition class="home-hero__search-controls mx-auto grid w-full max-w-5xl grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                            <input type="number" name="min_price" placeholder="{{ __('ui.minimum_price') }}" class="home-hero__field rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#d9c18c]">
-                            <input type="number" name="max_price" placeholder="{{ __('ui.maximum_price') }}" class="home-hero__field rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#d9c18c]">
+                            <input type="number" name="min_price" placeholder="{{ __('ui.minimum_price') }}" aria-label="{{ __('ui.minimum_price') }}" class="home-hero__field rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#d9c18c]">
+                            <input type="number" name="max_price" placeholder="{{ __('ui.maximum_price') }}" aria-label="{{ __('ui.maximum_price') }}" class="home-hero__field rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#d9c18c]">
                             <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#d9c18c] px-5 py-3 text-sm font-semibold text-[#17211b] shadow-lg shadow-black/20 transition duration-200 hover:bg-[#e6d2a5] active:scale-[0.98]">
-                                <span>Rechercher</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                                <span>{{ __('ui.search') }}</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
                                 </svg>
                             </button>
@@ -248,11 +248,11 @@
 
                         <!-- Part 3: Date Range -->
                         <div x-show="active === 3" x-transition class="home-hero__search-controls mx-auto grid w-full max-w-5xl grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                            <input type="date" name="from_date" class="home-hero__field rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#d9c18c]">
-                            <input type="date" name="to_date" class="home-hero__field rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#d9c18c]">
+                            <input type="date" name="from_date" aria-label="{{ __('ui.dates') }} - {{ __('ui.minimum_price') ? 'Début' : 'Début' }}" class="home-hero__field rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#d9c18c]">
+                            <input type="date" name="to_date" aria-label="{{ __('ui.dates') }} - {{ __('ui.maximum_price') ? 'Fin' : 'Fin' }}" class="home-hero__field rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-[#d9c18c]">
                             <button type="submit" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#d9c18c] px-5 py-3 text-sm font-semibold text-[#17211b] shadow-lg shadow-black/20 transition duration-200 hover:bg-[#e6d2a5] active:scale-[0.98]">
-                                <span>Rechercher</span>
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4">
+                                <span>{{ __('ui.search') }}</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-4 w-4" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" />
                                 </svg>
                             </button>

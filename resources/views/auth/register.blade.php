@@ -66,7 +66,7 @@
                         <input id="password" name="password" :type="showPassword ? 'text' : 'password'" required autocomplete="new-password"
                             placeholder="••••••••"
                             class="block w-full rounded-lg border border-[#d6d7da] bg-white py-2.5 pl-10 pr-10 text-xs text-[#292b29] placeholder:text-[#858b94] focus:border-[#a16e37] focus:outline-none focus:ring-2 focus:ring-[#a16e37]/20">
-                        <button type="button" @click="showPassword = !showPassword" :aria-label="showPassword ? @js(__('ui.hide_password')) : @js(__('ui.show_password'))"
+                        <button type="button" @click="showPassword = !showPassword" aria-label="{{ __('ui.show_password') }}" :aria-label="showPassword ? @js(__('ui.hide_password')) : @js(__('ui.show_password'))"
                             class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#777d85] hover:text-[#333] focus:outline-none focus:ring-2 focus:ring-[#a16e37]/30">
                             <svg aria-hidden="true" x-show="!showPassword" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                 <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke-width="1.6" />
@@ -92,7 +92,7 @@
                         <input id="password_confirmation" name="password_confirmation" :type="showConfirmation ? 'text' : 'password'" required autocomplete="new-password"
                             placeholder="••••••••"
                             class="block w-full rounded-lg border border-[#d6d7da] bg-white py-2.5 pl-10 pr-10 text-xs text-[#292b29] placeholder:text-[#858b94] focus:border-[#a16e37] focus:outline-none focus:ring-2 focus:ring-[#a16e37]/20">
-                        <button type="button" @click="showConfirmation = !showConfirmation" :aria-label="showConfirmation ? @js(__('ui.hide_password')) : @js(__('ui.show_password'))"
+                        <button type="button" @click="showConfirmation = !showConfirmation" aria-label="{{ __('ui.show_password') }}" :aria-label="showConfirmation ? @js(__('ui.hide_password')) : @js(__('ui.show_password'))"
                             class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#777d85] hover:text-[#333] focus:outline-none focus:ring-2 focus:ring-[#a16e37]/30">
                             <svg aria-hidden="true" x-show="!showConfirmation" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                 <path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke-width="1.6" />

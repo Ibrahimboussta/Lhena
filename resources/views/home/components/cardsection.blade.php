@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-7xl">
         <div class="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#90764b]">{{ __('ui.signature_selection') }}</p>
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#745e36]">{{ __('ui.signature_selection') }}</p>
                 <h2 class="mt-2 text-3xl font-semibold tracking-tight text-[#242923] sm:text-4xl">{{ __('ui.places_with_more') }}</h2>
                 <p class="mt-3 max-w-2xl text-sm leading-6 text-[#68736d] sm:text-base">{{ __('ui.featured_text') }}</p>
             </div>
@@ -86,7 +86,7 @@
                             </svg>
                             {{ $showDemoCards ? __('ui.example') : __('ui.signature_pick') }}
                         </span>
-                        <button type="button" x-data="{ favorite: false }" @click="favorite = !favorite" :aria-pressed="favorite.toString()" aria-label="{{ __('ui.add_favorite') }}" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#29332d] shadow-md transition hover:scale-105 hover:text-[#a34c3f] focus:outline-none focus:ring-2 focus:ring-[#0b3b31] focus:ring-offset-2">
+                        <button type="button" x-data="{ favorite: false }" @click="favorite = !favorite" :aria-pressed="favorite.toString()" aria-label="{{ __('ui.add_favorite') }}" :aria-label="favorite ? @js(__('ui.remove_favorite')) : @js(__('ui.add_favorite'))" class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#29332d] shadow-md transition hover:scale-105 hover:text-[#a34c3f] focus:outline-none focus:ring-2 focus:ring-[#0b3b31] focus:ring-offset-2">
                             <svg class="h-5 w-5" viewBox="0 0 24 24" :fill="favorite ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
                             </svg>
@@ -97,7 +97,7 @@
                     </div>
 
                     <div class="flex flex-1 flex-col p-5">
-                        <p class="text-xs font-medium text-[#90764b]">{{ $property->property_type }}</p>
+                        <p class="text-xs font-medium text-[#745e36]">{{ $property->property_type }}</p>
                         <h3 class="mt-1 truncate text-xl font-semibold text-[#28332c] transition group-hover:text-[#0b3b31]">
                             <a href="{{ $propertyUrl }}">{{ $property->title }}</a>
                         </h3>

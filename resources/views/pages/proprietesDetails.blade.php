@@ -1216,7 +1216,7 @@
                             </div>
                         </div>
                     </div>
-                    <p class="mt-5 border-t border-[#e9e3d8] pt-4 text-center text-xs leading-6 text-gray-500">
+                    <p class="mt-5 border-t border-[#e9e3d8] pt-4 text-center text-xs leading-6 text-gray-600">
                         {{ __('ui.booking_response_note') }}
                     </p>
                     <div class="property-booking-card__concierge">
@@ -1424,6 +1424,7 @@
                                 </span>
                                 <button type="button" x-data="{ favorite: false }" @click="favorite = !favorite"
                                     :aria-pressed="favorite.toString()"
+                                    aria-label="{{ __('ui.add_favorite') }}"
                                     :aria-label="favorite ? @js(__('ui.remove_favorite')) : @js(__('ui.add_favorite'))"
                                     class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#29332d] shadow-md transition hover:scale-105 hover:text-[#a34c3f] focus:outline-none focus:ring-2 focus:ring-[#0b3b31] focus:ring-offset-2">
                                     <svg class="h-5 w-5" viewBox="0 0 24 24" :fill="favorite ? 'currentColor' : 'none'"

@@ -38,7 +38,7 @@
                     class="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-start text-sm transition hover:bg-[#f7f4ed] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#173d35] {{ app()->getLocale() === $locale ? 'bg-[#f7f4ed] font-semibold text-[#173d35]' : 'text-[#4d5752]' }}"
                 >
                     <span>{{ $language }}</span>
-                    <span class="text-xs text-[#8a8f8c]">{{ $short }}</span>
+                    <span class="text-xs text-[#59615c]">{{ $short }}</span>
                 </button>
             </form>
         @endforeach
