@@ -1,0 +1,9 @@
+
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/lhena4ki/public_html/
+    - /bin/cp -R public/build $DEPLOYPATH
+    - /bin/cp -R public/images $DEPLOYPATH
+    - /bin/cp -R public/properties $DEPLOYPATH
+    - /bin/cp -R public/videos $DEPLOYPATH
