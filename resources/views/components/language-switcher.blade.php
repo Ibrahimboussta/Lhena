@@ -1,3 +1,7 @@
+@php
+    $isUp = ($direction ?? 'down') === 'up';
+@endphp
+
 <div class="relative {{ $wrapperClass ?? '' }}" x-data="{ open: false }" @keydown.escape.window="open = false">
     <button
         type="button"
@@ -6,7 +10,7 @@
         :aria-expanded="open.toString()"
         aria-haspopup="true"
         aria-label="{{ __('ui.choose_language') }}"
-        class="inline-flex min-h-10 items-center gap-2 rounded-full border border-current/20 px-3 py-2 text-xs font-semibold transition hover:bg-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b49a70] focus-visible:ring-offset-2"
+        class="inline-flex min-h-10 items-center gap-2 rounded-full border px-3 py-2 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#b49a70] focus-visible:ring-offset-2 {{ $buttonClass ?? 'border-current/20 hover:bg-black/5' }}"
     >
         <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
             <circle cx="12" cy="12" r="9" />
@@ -21,8 +25,8 @@
     <div
         x-cloak
         x-show="open"
-        x-transition.origin.top
-        class="absolute end-0 top-full z-[70] mt-2 w-48 overflow-hidden rounded-xl border border-[#e8e2d7] bg-white p-1 text-[#252b29] shadow-xl"
+        x-transition.origin.{{ $isUp ? 'bottom' : 'top' }}
+        class="absolute end-0 {{ $isUp ? 'bottom-full mb-2' : 'top-full mt-2' }} z-[70] min-w-full w-20 overflow-hidden rounded-xl border border-[#e8e2d7] bg-white p-1 text-[#252b29] shadow-xl"
         role="menu"
         aria-label="{{ __('ui.choose_language') }}"
     >
@@ -35,10 +39,10 @@
                     type="submit"
                     role="menuitemradio"
                     aria-checked="{{ app()->getLocale() === $locale ? 'true' : 'false' }}"
-                    class="flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-start text-sm transition hover:bg-[#f7f4ed] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#173d35] {{ app()->getLocale() === $locale ? 'bg-[#f7f4ed] font-semibold text-[#173d35]' : 'text-[#4d5752]' }}"
+                    aria-label="{{ $language }}"
+                    class="flex w-full items-center justify-center rounded-lg px-3 py-2 text-xs tracking-wide transition hover:bg-[#f7f4ed] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#173d35] {{ app()->getLocale() === $locale ? 'bg-[#f7f4ed] font-semibold text-[#173d35]' : 'font-medium text-[#4d5752]' }}"
                 >
-                    <span>{{ $language }}</span>
-                    <span class="text-xs text-[#59615c]">{{ $short }}</span>
+                    <span>{{ $short }}</span>
                 </button>
             </form>
         @endforeach

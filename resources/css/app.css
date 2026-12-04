@@ -207,11 +207,92 @@ html[dir="rtl"] .next-btn {
 }
 
 .home-nav__mobile-menu {
-    border-top: 1px solid rgba(31, 51, 41, 0.1);
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+    transform-origin: top center;
+    pointer-events: none;
+    visibility: hidden;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: 0 0.75rem;
+    border-width: 0;
+    background-color: #ffffff;
+    border-color: #e7ece8;
+    transition:
+        grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease,
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 260ms step-end;
+}
+
+.home-nav__mobile-menu.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+    margin-top: 0.25rem;
+    margin-bottom: 0.75rem;
+    padding: 0.75rem;
+    border-width: 1px;
+    transition:
+        grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 220ms ease,
+        transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        padding 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        margin 280ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear;
+}
+
+.home-nav__mobile-menu-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.home-nav__mobile-menu .home-nav__mobile-link,
+.home-nav__mobile-menu .home-nav__mobile-host {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+        opacity 180ms ease,
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        color 150ms ease,
+        background-color 150ms ease;
+}
+
+.home-nav__mobile-menu.is-open .home-nav__mobile-link,
+.home-nav__mobile-menu.is-open .home-nav__mobile-host {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.home-nav__mobile-menu.is-open .home-nav__mobile-link:nth-child(1) { transition-delay: 40ms; }
+.home-nav__mobile-menu.is-open .home-nav__mobile-link:nth-child(2) { transition-delay: 75ms; }
+.home-nav__mobile-menu.is-open .home-nav__mobile-link:nth-child(3) { transition-delay: 110ms; }
+.home-nav__mobile-menu.is-open .home-nav__mobile-link:nth-child(4) { transition-delay: 145ms; }
+.home-nav__mobile-menu.is-open .home-nav__mobile-link:nth-child(5) { transition-delay: 180ms; }
+.home-nav__mobile-menu.is-open .home-nav__mobile-host { transition-delay: 205ms; }
+
+@media (min-width: 1024px) {
+    .home-nav__mobile-menu {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-nav__mobile-menu,
+    .home-nav__mobile-menu .home-nav__mobile-link,
+    .home-nav__mobile-menu .home-nav__mobile-host {
+        transition: none;
+    }
 }
 
 .home-nav .home-nav__mobile-link {
-    color: #526159;
+    color: #29332d;
 }
 
 .home-nav .home-nav__mobile-link:hover {
@@ -226,14 +307,12 @@ html[dir="rtl"] .next-btn {
 .home-nav:not(.home-nav--scrolled) .home-nav__brand-name,
 .home-nav:not(.home-nav--scrolled) .home-nav__link,
 .home-nav:not(.home-nav--scrolled) .home-nav__toggle,
-.home-nav:not(.home-nav--scrolled) .home-nav__profile,
-.home-nav:not(.home-nav--scrolled) .home-nav__mobile-link {
+.home-nav:not(.home-nav--scrolled) .home-nav__profile {
     color: #fff;
     text-shadow: 0 1px 10px rgba(0, 0, 0, 0.38);
 }
 
-.home-nav:not(.home-nav--scrolled) .home-nav__link:hover,
-.home-nav:not(.home-nav--scrolled) .home-nav__mobile-link:hover {
+.home-nav:not(.home-nav--scrolled) .home-nav__link:hover {
     color: #f0dfb8;
 }
 
@@ -252,13 +331,8 @@ html[dir="rtl"] .next-btn {
 }
 
 .home-nav:not(.home-nav--scrolled) .home-nav__profile:hover,
-.home-nav:not(.home-nav--scrolled) .home-nav__toggle:hover,
-.home-nav:not(.home-nav--scrolled) .home-nav__mobile-link:hover {
+.home-nav:not(.home-nav--scrolled) .home-nav__toggle:hover {
     background-color: rgba(255, 255, 255, 0.14);
-}
-
-.home-nav:not(.home-nav--scrolled) .home-nav__mobile-menu {
-    border-color: rgba(255, 255, 255, 0.28);
 }
 
 h1, h2, h3, h4, h5, h6 {

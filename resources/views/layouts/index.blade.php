@@ -66,7 +66,7 @@
 
                 <!-- Boutons d'action -->
                 <div class="flex items-center gap-3 sm:gap-4">
-                    @include('components.language-switcher', ['wrapperClass' => 'home-nav__language'])
+                    @include('components.language-switcher', ['wrapperClass' => 'home-nav__language hidden lg:block'])
                     @auth
                         <a href="{{ route('publish') }}"
                             class="home-nav__action hidden lg:flex items-center space-x-2 rounded-full bg-[#0b3b31] px-5 py-2.5 text-sm font-semibold text-white transition duration-200 hover:bg-[#0b4b3e]">
@@ -126,39 +126,45 @@
                                 <span>{{ __('ui.login') }}</span>
                             </a>
                             <a href="{{ route('register') }}"
-                                class="home-nav__register flex items-center rounded-full bg-[#e8d2a7] px-4 py-2.5 text-sm font-semibold text-[#2e392f] transition duration-300 hover:bg-[#f0dfc0]">
+                                class="home-nav__register hidden lg:flex items-center whitespace-nowrap rounded-full bg-[#e8d2a7] px-4 py-2.5 text-sm font-semibold text-[#2e392f] transition duration-300 hover:bg-[#f0dfc0]">
                                 <span>{{ __('ui.register') }}</span>
+                            </a>
+                            <a href="{{ route('login') }}"
+                                class="home-nav__register flex lg:hidden items-center whitespace-nowrap rounded-full bg-[#e8d2a7] px-3.5 py-2 text-xs sm:text-sm font-semibold text-[#2e392f] transition duration-300 hover:bg-[#f0dfc0]">
+                                <span>{{ __('ui.login') }}</span>
                             </a>
                         </div>
                     @endauth
 
                     <!-- Menu Mobile -->
                     <button id="menu-toggle" aria-label="{{ __('ui.open_menu') }}" aria-expanded="false" aria-controls="mobile-menu" class="home-nav__toggle lg:hidden p-2 rounded-md hover:bg-gray-100 focus:outline-none">
-                        <svg aria-hidden="true" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        <svg aria-hidden="true" class="h-6 w-6 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path data-menu-icon="open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                 d="M4 6h16M4 12h16M4 18h16" />
+                            <path data-menu-icon="close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
                 </div>
             </div>
 
             <!-- Menu Mobile -->
-            <div id="mobile-menu" class="home-nav__mobile-menu lg:hidden hidden pb-3">
-                <div class="pt-2 pb-3 space-y-1">
+            <div id="mobile-menu" class="home-nav__mobile-menu lg:hidden rounded-2xl border border-[#e7ece8] bg-white shadow-xl" aria-hidden="true">
+                <div class="home-nav__mobile-menu-inner space-y-1">
                     <a href="/"
-                        class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-gray-600 hover:text-black hover:bg-gray-50 rounded-md">{{ __('ui.home') }}</a>
+                        class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-[#29332d] hover:text-[#0b3b31] hover:bg-gray-50 rounded-md">{{ __('ui.home') }}</a>
                     <a href="{{ route('proprites') }}"
-                        class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-gray-600 hover:text-black hover:bg-gray-50 rounded-md">{{ __('ui.properties') }}</a>
+                        class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-[#29332d] hover:text-[#0b3b31] hover:bg-gray-50 rounded-md">{{ __('ui.properties') }}</a>
                     <a href="{{ route('a-propos') }}"
-                        class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-gray-600 hover:text-black hover:bg-gray-50 rounded-md">{{ __('ui.about') }}</a>
+                        class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-[#29332d] hover:text-[#0b3b31] hover:bg-gray-50 rounded-md">{{ __('ui.about') }}</a>
                     <a href="{{ route('contact') }}"
-                        class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-gray-600 hover:text-black hover:bg-gray-50 rounded-md">{{ __('ui.contact') }}</a>
+                        class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-[#29332d] hover:text-[#0b3b31] hover:bg-gray-50 rounded-md">{{ __('ui.contact') }}</a>
                     @auth
                         <a href="{{ route('publish') }}"
                             class="home-nav__mobile-host block px-3 py-2 text-base font-semibold rounded-md mt-2">{{ __('ui.publish_listing') }}</a>
                     @else
                         <a href="{{ route('login') }}"
-                            class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-gray-600 hover:text-black hover:bg-gray-50 rounded-md">{{ __('ui.login') }}</a>
+                            class="home-nav__mobile-link block px-3 py-2 text-base font-medium text-[#29332d] hover:text-[#0b3b31] hover:bg-gray-50 rounded-md">{{ __('ui.login') }}</a>
                         <a href="{{ route('register') }}"
                             class="home-nav__mobile-host block px-3 py-2 text-base font-semibold rounded-md mt-2">{{ __('ui.register') }}</a>
                     @endauth
@@ -171,12 +177,37 @@
     <script>
         const menuToggle = document.getElementById('menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
+        const openMenuIcon = menuToggle.querySelector('[data-menu-icon="open"]');
+        const closeMenuIcon = menuToggle.querySelector('[data-menu-icon="close"]');
+
+        const setMobileMenuOpen = (isOpen) => {
+            menuToggle.setAttribute('aria-expanded', String(isOpen));
+            menuToggle.setAttribute('aria-label', isOpen ? @js(__('ui.close_menu')) : @js(__('ui.open_menu')));
+            mobileMenu.classList.toggle('is-open', isOpen);
+            mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+            openMenuIcon?.classList.toggle('hidden', isOpen);
+            closeMenuIcon?.classList.toggle('hidden', !isOpen);
+        };
 
         menuToggle.addEventListener('click', () => {
             const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
-            menuToggle.setAttribute('aria-expanded', String(!isExpanded));
-            menuToggle.setAttribute('aria-label', isExpanded ? @js(__('ui.open_menu')) : @js(__('ui.close_menu')));
-            mobileMenu.classList.toggle('hidden');
+            setMobileMenuOpen(!isExpanded);
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+                setMobileMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('click', (event) => {
+            if (
+                menuToggle.getAttribute('aria-expanded') === 'true' &&
+                !mobileMenu.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+                setMobileMenuOpen(false);
+            }
         });
 
         const homeNav = document.querySelector('.home-nav');
@@ -197,7 +228,13 @@
 
     <x-site-footer />
 
-
+    <!-- Mobile floating language switcher -->
+    <div class="fixed bottom-4 end-4 z-40 lg:hidden">
+        @include('components.language-switcher', [
+            'direction' => 'up',
+            'buttonClass' => 'border-[#dce4df] bg-white/95 text-[#173d35] shadow-[0_10px_28px_rgba(15,25,20,0.18)] backdrop-blur-md hover:bg-white'
+        ])
+    </div>
 
 </body>
 
