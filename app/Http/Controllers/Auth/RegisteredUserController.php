@@ -48,11 +48,8 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        // ✅ التوجيه حسب الدور
-        if ($user->role === 'admin') {
-            return redirect('/admin');
-        }
-
-        return redirect()->intended('/');
+        return redirect()
+            ->route('verification.notice')
+            ->with('status', 'verification-link-sent');
     }
 }

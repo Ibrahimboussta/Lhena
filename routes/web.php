@@ -20,7 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Session;
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/users/{id}/edit', [\App\Http\Controllers\ProfileController::class, 'editUser'])->name('users.edit');
     Route::put('/users/{id}', [\App\Http\Controllers\ProfileController::class, 'updateUser'])->name('users.update');
 });
@@ -62,7 +62,7 @@ Route::get('/politique-de-confidentialite', function () {
 })->name('legal.privacy');
 
 
-Route::middleware(['authRegister'])->group(function () {
+Route::middleware(['authRegister', 'verified'])->group(function () {
     Route::get('/agency/overview', [ProprieteController::class, 'agencyOverview'])->name('agency.overview');
     Route::get('/dashboard', [ProprieteController::class, 'dashboard'])->name('dashboard');
     Route::get('/dashboard/{id}/edit', [ProprieteController::class, 'edit'])->name('properties.edit');
@@ -70,7 +70,7 @@ Route::middleware(['authRegister'])->group(function () {
     Route::delete('/dashboard/delete/{id}', [ProprieteController::class, 'destroy'])->name('properties.destroy');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -85,7 +85,7 @@ Route::get('/lhenadmin', function () {
 // Secure admin routes with extremely complex URL
 // The admin URL is now: /9x2k8p5q1r7s3t6v0w4y9z2a8b5c1d7e3f6g0h4i9j2k8l5m1n7o3p6q0r4s9t2u8v5w1x7y3z6a0b4c9d2e8f5g1h7i3j6k0l4m9n2o8p5q1r7s3t6v0w4y9z2
 Route::prefix('9x2k8p5q1r7s3t6v0w4y9z2a8b5c1d7e3f6g0h4i9j2k8l5m1n7o3p6q0r4s9t2u8v5w1x7y3z6a')
-    ->middleware(['admin', 'throttle:60,1']) // 60 requests per minute
+    ->middleware(['admin', 'verified', 'throttle:60,1']) // 60 requests per minute
     ->group(function () {
         Route::get('/overview', [HomeController::class, 'adminOverview'])->name('admin.overview');
         Route::get('/', [HomeController::class, 'users'])->name('users');
@@ -102,7 +102,7 @@ Route::prefix('9x2k8p5q1r7s3t6v0w4y9z2a8b5c1d7e3f6g0h4i9j2k8l5m1n7o3p6q0r4s9t2u8
         // Add a simple health check endpoint that doesn't require auth
         Route::get('/health', function () {
             return response()->json(['status' => 'ok']);
-        })->withoutMiddleware(['admin']);
+        })->withoutMiddleware(['admin', 'verified']);
     });
 
 // Custom 404 for admin routes to prevent URL guessing
@@ -132,11 +132,12 @@ Route::post('/emails/post', [MailingController::class, 'store'])->name('mailing.
 Route::get('/auth/google', [GoogleController::class, 'redirect'])->name('google.redirect');
 Route::get('/auth/google/callback', [GoogleController::class, 'callback'])->name('google.callback');
 
-Route::post('/reviews', [ReviewController::class, 'store'])->middleware('auth')->name('reviews.store');
+Route::post('/reviews', [ReviewController::class, 'store'])->middleware(['auth', 'verified'])->name('reviews.store');
 
 
 
 Route::patch('/admin/properties/{id}/toggle', [ProprieteController::class, 'togglePublish'])
+    ->middleware(['admin', 'verified'])
     ->name('properties.toggle.publish');
 
 
@@ -206,7 +207,7 @@ Route::post('/proprtie/post', function (Request $request) {
     $property->update(['slug' => $finalSlug]);
 
     return redirect()->route('dashboard')->with('success', 'Property added successfully!');
-})->middleware('auth')->name('proprites.store');
+})->middleware(['auth', 'verified'])->name('proprites.store');
 
 
 require __DIR__ . '/auth.php';

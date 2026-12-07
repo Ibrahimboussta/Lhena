@@ -222,6 +222,13 @@
     </style>
 
     <div class="admin-page">
+        @if (request()->boolean('verified') || session('verified_success'))
+            <div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-medium text-emerald-800"
+                role="status">
+                {{ session('verified_success') ?? __('ui.email_verified_success') }}
+            </div>
+        @endif
+
         <header class="admin-page-header">
             <div>
                 <h1 class="admin-page-title">{{ __('ui.admin_overview') }}</h1>

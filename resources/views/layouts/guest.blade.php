@@ -15,7 +15,7 @@
         <div class="fixed end-5 top-4 z-50 text-[#173d35]">
             @include('components.language-switcher')
         </div>
-        @if (request()->routeIs('login', 'password.request', 'register'))
+        @if (request()->routeIs('login', 'password.request', 'register', 'verification.notice'))
             <div class="flex min-h-screen flex-col bg-[#f5f4f1] text-[#282b28]">
                 <main class="flex flex-1 items-center justify-center px-4 py-8 sm:px-6 sm:py-10">
                     <div class="w-full overflow-hidden rounded-[1.25rem] border border-[#e1dfdb] bg-white shadow-[0_20px_45px_rgba(39,44,39,0.12)] {{ request()->routeIs('login', 'register') ? 'grid max-w-5xl md:min-h-[35rem] md:grid-cols-[44%_56%]' : 'max-w-2xl' }}">
@@ -56,7 +56,7 @@
                             </section>
                         @endif
 
-                        <section class="flex items-center px-6 py-7 sm:px-8 md:px-9 md:py-9 {{ request()->routeIs('password.request') ? 'min-h-[24rem] justify-center' : '' }}">
+                        <section class="flex items-center px-6 py-7 sm:px-8 md:px-9 md:py-9 {{ request()->routeIs('password.request', 'verification.notice') ? 'min-h-[24rem] justify-center' : '' }}">
                             <div class="w-full">
                                 {{ $slot }}
                             </div>

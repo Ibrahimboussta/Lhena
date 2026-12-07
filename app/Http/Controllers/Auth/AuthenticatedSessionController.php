@@ -28,11 +28,22 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        if (Auth::user()->role === 'admin') {
-            return redirect()->route('admin.overview');
-        } else {
-            return redirect()->route('agency.overview');
+        if (! Auth::user()->hasVerifiedEmail()) {
+            $intendedUrl = $request->session()->get('url.intended');
+            $intendedPath = is_string($intendedUrl) ? parse_url($intendedUrl, PHP_URL_PATH) : null;
+
+            if (is_string($intendedPath) && str_starts_with($intendedPath, '/verify-email/')) {
+                return redirect()->intended(route('verification.notice', absolute: false));
+            }
+
+            return redirect()->route('verification.notice');
         }
+
+        if (Auth::user()->role === 'admin') {
+            return redirect()->intended(route('admin.overview', absolute: false));
+        }
+
+        return redirect()->intended(route('agency.overview', absolute: false));
     }
 
     /**

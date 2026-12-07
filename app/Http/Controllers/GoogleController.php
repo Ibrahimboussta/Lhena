@@ -31,6 +31,10 @@ class GoogleController extends Controller
             ]
         );
 
+        if (! $user->hasVerifiedEmail()) {
+            $user->markEmailAsVerified();
+        }
+
         Auth::login($user);
 
         return redirect()->intended('dashboard');
