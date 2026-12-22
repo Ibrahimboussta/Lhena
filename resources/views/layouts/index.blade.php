@@ -7,6 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>@yield('title', 'SorvaRent - Votre plateforme immobilière de confiance')</title>
     @yield('meta')
+    @include('partials.google-analytics')
     @vite('resources/css/app.css')
     @vite('resources/js/app.js')
     <link rel="icon" href="{{ asset('images/iconTab.png') }}">
