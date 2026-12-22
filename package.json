@@ -18,5 +18,8 @@
     },
     "dependencies": {
         "jspdf": "^4.2.1"
+    },
+    "overrides": {
+        "dompurify": "3.5.0"
     }
 }
