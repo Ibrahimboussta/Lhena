@@ -1,5 +1,20 @@
 @extends('layouts.index')
 @section('title', 'SorvaRent - Propriétés')
+@section('meta')
+    <meta name="description" content="Parcourez les appartements à louer au Maroc sur SorvaRent. Filtrez les annonces par ville, quartier, budget et disponibilité pour trouver un logement adapté.">
+    <link rel="canonical" href="https://sorvarent.ma/propriete">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="SorvaRent - Appartements à louer au Maroc">
+    <meta property="og:description" content="Parcourez les appartements à louer au Maroc sur SorvaRent. Filtrez les annonces par ville, quartier, budget et disponibilité pour trouver un logement adapté.">
+    <meta property="og:url" content="https://sorvarent.ma/propriete">
+    <meta property="og:image" content="https://sorvarent.ma/images/appart1.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SorvaRent - Appartements à louer au Maroc">
+    <meta name="twitter:description" content="Parcourez les appartements à louer au Maroc sur SorvaRent. Filtrez les annonces par ville, quartier, budget et disponibilité pour trouver un logement adapté.">
+    <meta name="twitter:image" content="https://sorvarent.ma/images/appart1.jpg">
+@endsection
 @section('content')
 <style>
     .properties-page {

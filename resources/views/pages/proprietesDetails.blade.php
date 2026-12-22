@@ -5,17 +5,29 @@
         $defaultImage = asset('images/newlogo.png');
         $photos = json_decode($property->photos, true) ?: [];
         $mainImage = isset($photos[0]) && $photos[0] ? asset('storage/' . $photos[0]) : $defaultImage;
-        $description = $property->description ? Str::limit(strip_tags($property->description), 160, '...') : __('ui.explore_properties_text');
-        $currentUrl = url()->current();
+        $description = trim(preg_replace('/\s+/', ' ', strip_tags((string) $property->description)));
+        if ($description === '') {
+            $propertyDetails = array_filter([
+                $property->property_type,
+                $property->city ? 'à ' . $property->city : null,
+                ! is_null($property->bedrooms) ? $property->bedrooms . ' chambres' : null,
+                ! is_null($property->surface) ? $property->surface . ' m²' : null,
+            ]);
+            $description = ($property->title ?: 'Logement à louer')
+                . ($propertyDetails ? ' — ' . implode(', ', $propertyDetails) : '')
+                . ' | Location au Maroc sur SorvaRent.';
+        }
+        $description = Str::limit($description, 160, '...');
+        $canonicalUrl = 'https://sorvarent.ma' . route('proprites.details', ['slug' => $property->slug], false);
     @endphp
 
-    <link rel="canonical" href="{{ $currentUrl }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
     <meta name="description" content="{{ $description }}">
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ $property->title }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:image" content="{{ $mainImage }}">
-    <meta property="og:url" content="{{ $currentUrl }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ $property->title }}">
