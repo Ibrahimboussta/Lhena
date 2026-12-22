@@ -604,31 +604,31 @@
         <div class="contact-faq__list">
             <article class="contact-faq__item">
                 <button class="contact-faq__question" type="button" aria-expanded="false" onclick="toggleFAQ(this)">
-                    <span>{{ __('ui.faq_buy_criteria') }}</span>
+                    <span>{{ __('ui.faq_rental_types') }}</span>
                     <span class="contact-faq__plus" aria-hidden="true">+</span>
                 </button>
                 <div class="contact-faq__answer">
-                    <div class="contact-faq__answer-inner">{{ __('ui.faq_buy_answer') }}</div>
+                    <div class="contact-faq__answer-inner">{{ __('ui.faq_rental_types_answer') }}</div>
                 </div>
             </article>
 
             <article class="contact-faq__item">
                 <button class="contact-faq__question" type="button" aria-expanded="false" onclick="toggleFAQ(this)">
-                    <span>{{ __('ui.faq_property_value') }}</span>
+                    <span>{{ __('ui.faq_rental_duration') }}</span>
                     <span class="contact-faq__plus" aria-hidden="true">+</span>
                 </button>
                 <div class="contact-faq__answer">
-                    <div class="contact-faq__answer-inner">{{ __('ui.faq_property_value_answer') }}</div>
+                    <div class="contact-faq__answer-inner">{{ __('ui.faq_rental_duration_answer') }}</div>
                 </div>
             </article>
 
             <article class="contact-faq__item">
                 <button class="contact-faq__question" type="button" aria-expanded="false" onclick="toggleFAQ(this)">
-                    <span>{{ __('ui.faq_buy_process') }}</span>
+                    <span>{{ __('ui.faq_furnished_rental') }}</span>
                     <span class="contact-faq__plus" aria-hidden="true">+</span>
                 </button>
                 <div class="contact-faq__answer">
-                    <div class="contact-faq__answer-inner">{{ __('ui.faq_buy_process_answer') }}</div>
+                    <div class="contact-faq__answer-inner">{{ __('ui.faq_furnished_rental_answer') }}</div>
                 </div>
             </article>
         </div>

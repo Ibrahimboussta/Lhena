@@ -13,7 +13,7 @@
                 ! is_null($property->bedrooms) ? $property->bedrooms . ' chambres' : null,
                 ! is_null($property->surface) ? $property->surface . ' m²' : null,
             ]);
-            $description = ($property->title ?: 'Logement à louer')
+            $description = ($property->title ?: __('ui.rental_property_label'))
                 . ($propertyDetails ? ' — ' . implode(', ', $propertyDetails) : '')
                 . ' | Location au Maroc sur SorvaRent.';
         }
@@ -949,7 +949,7 @@
                 </div>
                 <div class="shrink-0 sm:text-right">
                     <span class="inline-flex rounded-full border border-[#e5ddcd] bg-[#eee9df] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#173f36]">
-                        {{ $property->listing_type == 'À-louer' ? 'Location exclusive' : 'Vente privée' }}
+                        {{ __('ui.rental_property_label') }}
                     </span>
                     <p class="mt-3 text-xs font-medium uppercase tracking-[0.14em] text-gray-500">
                         Disponibilité
