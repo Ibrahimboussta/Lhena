@@ -1,5 +1,3 @@
-
-
 <?php
 
 
@@ -26,6 +24,39 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::get('/', [HomeController::class, 'index']);
+
+Route::get('/sitemap.xml', function () {
+    $baseUrl = 'https://sorvarent.ma';
+    $urls = [
+        $baseUrl . '/',
+        $baseUrl . '/propriete',
+        $baseUrl . '/a-propos',
+        $baseUrl . '/contact',
+    ];
+
+    $properties = Propritie::query()
+        ->where('published', true)
+        ->residentialRental()
+        ->where(function ($query) {
+            $query->whereNull('available_from')
+                ->orWhereDate('available_from', '<=', today());
+        })
+        ->where(function ($query) {
+            $query->whereNull('available_until')
+                ->orWhereDate('available_until', '>=', today());
+        })
+        ->get(['id', 'city', 'title']);
+
+    foreach ($properties as $property) {
+        $urls[] = $baseUrl . route('proprites.details', ['slug' => $property->slug], false);
+    }
+
+    $urls = array_values(array_unique($urls));
+    $xml = view('sitemap', compact('urls'))->render();
+
+    return response(ltrim($xml, "\xEF\xBB\xBF \t\n\r\0\x0B"))
+        ->header('Content-Type', 'application/xml; charset=UTF-8');
+})->name('sitemap');
 
 Route::post('/locale', function (Request $request) {
     $validated = $request->validate([
